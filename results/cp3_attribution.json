@@ -28,28 +28,21 @@
   "after": {
     "table": {
       "CHECKER": 0,
-      "SENSE": 21,
-      "CONTRACT": 6,
-      "KNOW": 9,
-      "DECIDE": 20,
-      "ACT": 3
+      "SENSE": 0,
+      "CONTRACT": 0,
+      "KNOW": 0,
+      "DECIDE": 3,
+      "ACT": 0
     },
     "by_kind": {
       "normal": {
-        "SENSE": 15,
-        "KNOW": 6,
-        "CONTRACT": 3,
-        "ACT": 3,
         "DECIDE": 1
       },
       "poison": {
-        "DECIDE": 19,
-        "CONTRACT": 3,
-        "KNOW": 3,
-        "SENSE": 6
+        "DECIDE": 2
       }
     },
-    "first_fix": "SENSE"
+    "first_fix": "DECIDE"
   },
   "fix_cost": {
     "CHECKER": 2,
