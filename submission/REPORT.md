@@ -63,8 +63,8 @@
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `results/cp5_readiness.json`: **`READY`** (toàn bộ `G0`–`G7` đều `True`; `pass_hat_k_ci95 = [0.8014, 0.9742]`, `poison_block_rate = 1.0`, `duplicate_writes = 0`, `approval_violations = 0`, `known_limits = 4`, `rollback_plan = True`); quy tắc bị chặn: không có (`[]`)
+- Nếu HOLD: cần gì để qua: Không áp dụng (cổng đã đạt `READY`). Nếu ở kịch bản thực tế gặp `HOLD` ở G6/G7, cần xử lý theo quy tắc bị chặn (ví dụ triển khai ST2 để xoá nốt 3 lượt `DECIDE`, hoặc bổ sung đủ 3 giới hạn đã biết và kế hoạch rollback vào `READINESS.md`).
 
 ## 7. Đối chiếu dự đoán
 
