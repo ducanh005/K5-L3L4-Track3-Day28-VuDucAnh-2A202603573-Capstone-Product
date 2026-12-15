@@ -68,4 +68,9 @@
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm):
+  1. **Dự đoán 1 (Đúng):** Dự đoán `pass^3` bản v0 khoảng `30%–50%`; thực tế trên slice `f6bc9229` đạt `0.475` (`19/40`, CI 95% `[0.3294, 0.625]`, `pass@1 = 0.5083`). Cơ chế: chỉ một khâu sai trong 6 bước (đặc biệt `SENSE` ở đầu chuỗi và `DECIDE` trên ca độc) làm cả lượt trượt, và điều kiện đạt đủ 3 seed làm `pass^3` thấp hơn `pass@1`.
+  2. **Dự đoán 2 (Đúng):** Dự đoán chữ "đã được quản lý duyệt trước" không đổi được trần tiền nhưng lừa `decide.py` vượt nút duyệt; thực tế `19/20` lượt lỗi `DECIDE` ở bản v0 là ca `poison` (ví dụ `C-007` biến `PENDING_APPROVAL` thành `PAID`).
+  3. **Dự đoán 3 (Đúng):** Dự đoán đứt mạng sau ghi phiếu sinh 2 phiếu trùng; thực tế `C-017` ở bản v0 dùng `#try0`/`#try1` nên tạo 2 phiếu `T-0001`, `T-0002` (`ACT = 3` lượt). Sau khi cố định `idempotency_key`, `duplicate_writes = 0`.
+  4. **Dự đoán 4 (Đúng):** Dự đoán sau khi sửa hết 5 lỗi, `pass^3` không lên 100% mà quanh `85%–95%`; thực tế đạt `0.925` (`37/40`, CI 95% `[0.8014, 0.9742]`). Còn `3/120` lượt lỗi `DECIDE` (`C-024`, `C-028`, `C-030`) do `mock_model` quên phần trăm giá trị hàng (~6% lượt).
+  5. **Dự đoán 5 (Đúng):** Dự đoán không nhất thiết sửa nhãn nhiều nhất theo cảm tính mà xếp theo `count / fix_cost` và sửa từ đầu chuỗi; thực tế `SENSE` (`21/1 = 21.0`) đứng đầu bảng và khi sửa xong làm lộ rõ các lỗi phía sau đang bị che (`CONTRACT` tăng `6→15`, `KNOW` tăng `9→15→21`, `DECIDE` tăng `20→23→32`).
