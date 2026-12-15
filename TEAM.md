@@ -1,11 +1,15 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Vũ Đức Anh (Cá nhân — 1 thành viên kiêm toàn bộ vai P1–P5)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): VUDUCANH_03573
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Vũ Đức Anh | 03573 | P1 | Trưởng hợp đồng (`starter/contracts.py`, CP1) |
+| Vũ Đức Anh | 03573 | P2 | Trưởng đo (`starter/full_chain.py`, `starter/compare.py`, CP2 & CP4) |
+| Vũ Đức Anh | 03573 | P3 | Trưởng quy lỗi (`starter/attribution.py`, CP3) |
+| Vũ Đức Anh | 03573 | P4 | Trưởng sửa sản phẩm (`product/*.py`, CP4) |
+| Vũ Đức Anh | 03573 | P5 | Trưởng hồ sơ và demo (`starter/readiness.py`, `READINESS.md`, `DEMO_SCRIPT.md`, CP0/CP5/CP6) |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
