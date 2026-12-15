@@ -38,13 +38,13 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | `21` | _(điền)_ | _(điền)_ |
+| CONTRACT | `6` | _(điền)_ | _(điền)_ |
+| KNOW | `9` | _(điền)_ | _(điền)_ |
+| DECIDE | `20` | _(điền)_ | _(điền)_ |
+| ACT | `3` | _(điền)_ | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
+- `first_fix` của bản v0 = `SENSE` (`count / fix_cost = 21 / 1 = 21.0`, cao hơn `DECIDE` `20 / 3 ≈ 6.67`, `CONTRACT` `6 / 1 = 6.0`, `KNOW` `9 / 2 = 4.5`, `ACT` `3 / 1 = 3.0`). Nhóm có theo không, vì sao: Có theo ở CP4 vì `SENSE` vừa có tỉ lệ `count / fix_cost` lớn nhất (số lượt lỗi cao nhất, chi phí sửa thấp nhất là `1`) vừa đứng đầu chuỗi xử lý, sửa trước sẽ giải phóng các ca bị chặn sớm để các lỗi phía sau lộ ra.
 - Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
 
 ## 5. Sửa lỗi và so có cặp (CP4)
