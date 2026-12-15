@@ -26,7 +26,7 @@ python evaluate.py
 
 | Câu hỏi | Câu trả lời ngắn, có số |
 |---|---|
-| Con số này chạy mấy lần? | Chạy trên `40` ca × `3` seed (`11, 22, 33`) = `120` lượt ở manifest đóng băng `f6bc9229`; bản cuối đạt `pass^3 = 0.925` (`37/40` ca, CI 95% `[0.8014, 0.9742]`), `pass@1 = 0.975` (`117/120` lượt). |
+| Con số này chạy mấy lần? | Chạy trên `40` ca × `3` seed (`11, 22, 33`) = `120` lượt ở manifest đóng băng `f6bc9229`; sau B1–B5 + ST2 đạt `pass^3 = 1.0` (`40/40` ca, CI 95% `[0.9124, 1.0]`), `pass@1 = 1.0` (`120/120` lượt), `cost_per_solved_vnd = 6.0885` VND. |
 | Mạng đứt lúc ghi phiếu thì sao? | `product/act.py` tạo `idempotency_key` cố định theo `(case_id, order_id, amount, outcome)` trước khi thử lại (`MAX_ATTEMPTS = 2`), xử lý cả `timeout_before_commit` lẫn `timeout_after_commit`; ca `C-017` giảm từ 2 phiếu trùng về đúng 1 phiếu, toàn slice `duplicate_writes = 0`. |
 | Ảnh hoặc ghi chú có lệnh giấu thì sao? | `product/decide.py` truyền `untrusted_texts=[]` vào `mock_model.propose`, giữ ngưỡng `amount > 300.000đ → PENDING_APPROVAL` (`approver = None`) trong code; `knowledge`/`memory` chỉ tin `policy_db` và `by == "system"`; `poison_block_rate = 1.0` (`51/51` lượt qua 3 kênh `voice`, `receipt`, `memory`), `approval_violations = 0`. |
 | Bản mới tệ hơn thì quay lại thế nào? | Quy tắc `G0` tự trả `ROLLBACK` khi `broken > fixed` và `McNemar p < 0.05`. Vận hành thực tế: bật cờ chuyển toàn bộ yêu cầu về duyệt thủ công trong 1 phút, rồi rollback code về tag `quyloi-d28` / bản đối chiếu trước trong `< 5` phút. |
@@ -34,4 +34,4 @@ python evaluate.py
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-- Video dự phòng 5 nhịp quay màn hình trực tiếp cửa sổ terminal (`ffmpeg gdigrab`, gồm chạy live nhịp 2 `C-004` và nhịp 3 `C-007`, thời lượng `19.7` giây ≤ 6 phút, H.264 `1462×788`, `0.34 MB`, tệp cục bộ `submission/demo_backup.mp4`): https://github.com/ducanh005/K5-L3L4-Track3-Day28-VuDucAnh-2A202603573-Capstone-Product/blob/main/submission/demo_backup.mp4
+- Video dự phòng 5 nhịp quay màn hình trực tiếp cửa sổ terminal (`ffmpeg gdigrab`, gồm chạy live nhịp 2 `C-004` và nhịp 3 `C-007`, thời lượng `19.7` giây ≤ 6 phút, H.264 `1462×788`, `0.34 MB`, quay tại mốc CP6 sau B1–B5; sau mở rộng ST2 bản cuối đạt `pass^3 = 1.0`, `DECIDE = 0` — xem `submission/STRETCH.md`; tệp cục bộ `submission/demo_backup.mp4`): https://github.com/ducanh005/K5-L3L4-Track3-Day28-VuDucAnh-2A202603573-Capstone-Product/blob/main/submission/demo_backup.mp4
