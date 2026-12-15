@@ -26,13 +26,13 @@
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+| pass@1 | `0.5083` (50.83%) | _(điền)_ |
+| pass^3 [CI 95%] | `0.475` (19/40) [`0.3294`, `0.625`] | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc | `0.5238` (n=21) / `1.0` (n=2) / `0.3529` (n=17) | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | `11.5076` (tổng `701.964` VND) | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng) | `1706.0` / `2440.0` | _(điền)_ |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: `pass^3` bản v0 là `0.475` (47.5%, CI 95% `[0.3294, 0.625]`), nằm đúng trong khoảng dự đoán `30%–50%`. Dù từng phần qua 19/26 ca hợp đồng riêng lẻ, khi nối trọn chuỗi chỉ còn 19/40 ca đạt đủ cả 3 seed: một lỗi ở đầu/giữa chuỗi kéo sập cả lượt (nhóm `poison` chỉ đạt `0.3529` = 6/17 ca, `normal` đạt `0.5238` = 11/21 ca), và độ nhiễu qua 3 seed làm `pass^3` (`0.475`) thấp hơn `pass@1` (`0.5083`).
 
 ## 4. Quy lỗi (CP3)
 
